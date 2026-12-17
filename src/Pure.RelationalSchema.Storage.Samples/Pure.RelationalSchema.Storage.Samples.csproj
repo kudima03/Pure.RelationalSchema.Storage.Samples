@@ -28,7 +28,7 @@
     <PackageReference Include="Pure.RelationalSchema.Samples" Version="0.1.0-preview.1.2.0" />
     <PackageReference
       Include="Pure.RelationalSchema.Storage.Abstractions"
-      Version="0.1.0-preview.4.1.0"
+      Version="0.1.0-preview.4.2.0"
     />
   </ItemGroup>
 </Project>
