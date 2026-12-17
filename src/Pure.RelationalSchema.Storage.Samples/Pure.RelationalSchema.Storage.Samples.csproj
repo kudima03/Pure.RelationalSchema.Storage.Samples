@@ -15,8 +15,12 @@
     <AssemblyName>Pure.RelationalSchema.Storage.Samples</AssemblyName>
     <Authors>Dmitry Kurochkin</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageProjectUrl>https://github.com/kudima03/Pure.RelationalSchema.Storage.Samples</PackageProjectUrl>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Pure.Collections.Generic" Version="0.1.0-preview.3.1.0" />
     <PackageReference Include="Pure.Primitives" Version="3.8.0" />
