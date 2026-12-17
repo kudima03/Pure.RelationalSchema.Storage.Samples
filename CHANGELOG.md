@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.0-preview.1.4.0] - 2026-12-17
+
+### Added
+
+- The NuGet package now ships `README.md` (`PackageReadmeFile`).
+
+### Changed
+
+- Bumped `Pure.RelationalSchema.Storage.Abstractions` to 0.1.0-preview.4.2.0.
+
+### Fixed
+
+- Applications that resolved `Pure.RelationalSchema.Storage.Abstractions`
+  0.1.0-preview.4.2.0 failed with `FileNotFoundException` on the first sample
+  they touched, because the package was built against 0.1.0-preview.4.1.0, whose
+  assembly version (1.0.0.0) differs from the one 4.2.0 ships (0.0.0.0). The
+  package now builds against 4.2.0 and its net11.0 asset.
+
+No public API changed; package validation against 0.1.0-preview.1.3.0 stays
+green.
+
 ## [0.1.0-preview.1.3.0] - 2026-11-11
 
 ### Added
