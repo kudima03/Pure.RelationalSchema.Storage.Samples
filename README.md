@@ -350,11 +350,11 @@ The named cells carry one value per shape and render through `InvariantCellText`
 
 ## Dependencies
 
-- [`Pure.RelationalSchema.Samples` 0.1.0-preview.1.2.0](https://github.com/kudima03/Pure.RelationalSchema.Samples/tree/0.1.0-preview.1.2.0) — the schema fixtures every `TableSchema`/`Schema` is built from
-- [`Pure.RelationalSchema.Storage.Abstractions` 0.1.0-preview.4.2.0](https://github.com/kudima03/Pure.RelationalSchema.Storage.Abstractions/tree/0.1.0-preview.4.2.0) — the interfaces every sample implements (`ICell`, `IRow`, `IStoredTableDataSet`, `IStoredSchemaDataSet`)
-- [`Pure.Collections.Generic` 0.1.0-preview.3.1.0](https://github.com/kudima03/Pure.Collections.Generic/tree/0.1.0-preview.3.1.0) — the hash-keyed dictionaries backing `IRow.Cells` and `IStoredSchemaDataSet`
-- [`Pure.RelationalSchema.HashCodes` 3.4.0](https://github.com/kudima03/Pure.RelationalSchema.HashCodes/tree/3.4.0) — `ColumnHash`/`TableHash` used as the dictionary key comparers
-- [`Pure.Primitives` 3.8.0](https://github.com/kudima03/Pure.Primitives/tree/3.8.0) — `String`, `EmptyString` and the typed primitives (`True`, `Guid`, `Date`, `Time`, `Int`, `Long`, `Double`, …) cell values are built from
+- [`Pure.RelationalSchema.Samples` 0.1.0-preview.2.0.0](https://github.com/kudima03/Pure.RelationalSchema.Samples/tree/0.1.0-preview.2.0.0) — the schema fixtures every `TableSchema`/`Schema` is built from
+- [`Pure.RelationalSchema.Storage.Abstractions` 0.1.0-preview.4.3.0](https://github.com/kudima03/Pure.RelationalSchema.Storage.Abstractions/tree/0.1.0-preview.4.3.0) — the interfaces every sample implements (`ICell`, `IRow`, `IStoredTableDataSet`, `IStoredSchemaDataSet`)
+- [`Pure.Collections.Generic` 0.1.0-preview.4.0.0](https://github.com/kudima03/Pure.Collections.Generic/tree/0.1.0-preview.4.0.0) — the hash-keyed dictionaries backing `IRow.Cells` and `IStoredSchemaDataSet`
+- [`Pure.RelationalSchema.HashCodes` 4.0.0](https://github.com/kudima03/Pure.RelationalSchema.HashCodes/tree/4.0.0) — `ColumnHash`/`TableHash` used as the dictionary key comparers
+- [`Pure.Primitives` 4.1.0](https://github.com/kudima03/Pure.Primitives/tree/4.1.0) — `String`, `EmptyString` and the typed primitives (`True`, `Guid`, `Date`, `Time`, `Int`, `Long`, `Double`, …) cell values are built from
 
 No storage *implementation* package (`Pure.RelationalSchema.Storage`) is referenced, so implementations themselves can consume these samples without a dependency cycle.
 
@@ -418,7 +418,7 @@ await foreach (IRow row in dataSet)
 }
 ```
 
-Samples are deterministic, so they compare equal across instances by structural hash — `TableDataSets` records hold a private `IQueryable<IRow>` field, so two instances are never record-equal and must be compared this way:
+Samples are deterministic, so they compare equal across instances by structural hash — `TableDataSets` records hold a private `IQueryable<IRow>` field, so two instances are never record-equal and must be compared this way. `InvariantCell`, `InvariantCellText` and `StoredSchemaDataSet` hold Pure primitives or hash-keyed dictionaries, whose `Equals` throws `NotSupportedException`, so their `Equals` and `==` throw too:
 
 ```csharp
 using Pure.RelationalSchema.Storage.HashCodes;
@@ -441,6 +441,8 @@ IRow row = new UserRow();
 IString name = row.Cells[new UserNameColumn()].Value;
 // "Ann" — resolves even though `new UserNameColumn()` is not the instance the row was built with
 ```
+
+Looking up a column the row does not have throws `KeyNotFoundException`, and so does looking up a table a schema data set does not hold; `ContainsKey` and `TryGetValue` do not throw. A `StoredSchemaDataSet` given two data sets for one table throws `ArgumentException` on first use.
 
 Any table schema can be paired with any rows:
 
