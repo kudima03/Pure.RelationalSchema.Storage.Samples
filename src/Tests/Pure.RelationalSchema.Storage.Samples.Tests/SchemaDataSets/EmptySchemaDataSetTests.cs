@@ -54,7 +54,7 @@ public sealed record EmptySchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new EmptySchemaDataSet();
 
-        _ = Assert.Throws<NotSupportedException>(() => dataSet[new EmptyNameTable()]);
+        _ = Assert.Throws<KeyNotFoundException>(() => dataSet[new EmptyNameTable()]);
     }
 
     [Fact]
