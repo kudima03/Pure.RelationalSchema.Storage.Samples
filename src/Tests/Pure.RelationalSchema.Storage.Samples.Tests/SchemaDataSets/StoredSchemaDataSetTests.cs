@@ -128,6 +128,28 @@ public sealed record StoredSchemaDataSetTests
     }
 
     [Fact]
+    public void IndexerThrowsForUnknownTable()
+    {
+        IStoredSchemaDataSet dataSet = new StoredSchemaDataSet(
+            new AuditRelationalSchema(),
+            [new LoginsTableDataSet()]
+        );
+
+        _ = Assert.Throws<KeyNotFoundException>(() => dataSet[new EmptyNameTable()]);
+    }
+
+    [Fact]
+    public void ThrowsForTwoDataSetsOfOneTable()
+    {
+        IStoredSchemaDataSet dataSet = new StoredSchemaDataSet(
+            new AuditRelationalSchema(),
+            [new LoginsTableDataSet(), new LoginsTableDataSet()]
+        );
+
+        _ = Assert.Throws<ArgumentException>(() => dataSet.Count);
+    }
+
+    [Fact]
     public void TwoInstancesCanShareOneSchemaName()
     {
         IStoredSchemaDataSet first = new StoredSchemaDataSet(
