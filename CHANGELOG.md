@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** looking up a column a row does not have, or a table a schema
+  data set does not hold, now throws `KeyNotFoundException` instead of
+  `NotSupportedException` (for example `new EmptySchemaDataSet()[table]`).
+  `ContainsKey` and `TryGetValue` are unchanged.
+- **Breaking:** a `StoredSchemaDataSet` given two data sets for one table now
+  throws `ArgumentException` on first use instead of `NotSupportedException`.
+- **Breaking:** `Equals` and `==` of `InvariantCell`, `InvariantCellText` and
+  `StoredSchemaDataSet` now throw `NotSupportedException` instead of returning
+  `false`, because the Pure primitives and hash-keyed dictionaries they hold
+  throw from `Equals`. Compare samples by structural hash
+  (`CellHash`, `StoredSchemaDataSetHash`, …) with `SequenceEqual`.
+- **Breaking:** structural hashes of every sample change, because
+  `Pure.RelationalSchema.HashCodes` 4.0.0 computes different values. Recompute
+  any hash you persisted; PostgreSQL object names derived from them change.
+- Bumped `Pure.Collections.Generic` to 0.1.0-preview.4.0.0, `Pure.Primitives`
+  to 4.1.0, `Pure.RelationalSchema.HashCodes` to 4.0.0,
+  `Pure.RelationalSchema.Samples` to 0.1.0-preview.2.0.0 and
+  `Pure.RelationalSchema.Storage.Abstractions` to 0.1.0-preview.4.3.0.
+
+No public API changed; package validation against 0.1.0-preview.1.4.0 stays
+green.
+
 ## [0.1.0-preview.1.4.0] - 2026-12-17
 
 ### Added
