@@ -45,9 +45,8 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table => new TableHash(table).SequenceEqual(new TableHash(new EmptyTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new EmptyTable()))
         );
     }
 
@@ -56,12 +55,10 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new EmptyTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new EmptyTableDataSet())
+            )
         );
     }
 
@@ -98,10 +95,8 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(new TableHash(new SingleColumnTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new SingleColumnTable()))
         );
     }
 
@@ -110,12 +105,10 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new SingleRowTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new SingleRowTableDataSet())
+            )
         );
     }
 
@@ -152,12 +145,8 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(
-                    new TableHash(new TableWithoutIndexes())
-                )
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new TableWithoutIndexes()))
         );
     }
 
@@ -166,12 +155,10 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new TableWithoutIndexesDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new TableWithoutIndexesDataSet())
+            )
         );
     }
 
@@ -208,12 +195,8 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(
-                    new TableHash(new TableWithSingleIndex())
-                )
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new TableWithSingleIndex()))
         );
     }
 
@@ -222,12 +205,10 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new TableWithSingleIndexDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new TableWithSingleIndexDataSet())
+            )
         );
     }
 
@@ -264,10 +245,8 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(new TableHash(new TableWithIndexes()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new TableWithIndexes()))
         );
     }
 
@@ -276,12 +255,10 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new TableWithIndexesDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new TableWithIndexesDataSet())
+            )
         );
     }
 
@@ -318,12 +295,8 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(
-                    new TableHash(new AllColumnTypesTable())
-                )
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new AllColumnTypesTable()))
         );
     }
 
@@ -332,12 +305,10 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new AllColumnTypesTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new AllColumnTypesTableDataSet())
+            )
         );
     }
 
@@ -374,9 +345,8 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table => new TableHash(table).SequenceEqual(new TableHash(new UsersTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new UsersTable()))
         );
     }
 
@@ -385,12 +355,10 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new UsersTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new UsersTableDataSet())
+            )
         );
     }
 
@@ -427,9 +395,8 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table => new TableHash(table).SequenceEqual(new TableHash(new OrdersTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new OrdersTable()))
         );
     }
 
@@ -438,12 +405,10 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new OrdersTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new OrdersTableDataSet())
+            )
         );
     }
 
@@ -480,10 +445,8 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(new TableHash(new ProductsTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new ProductsTable()))
         );
     }
 
@@ -492,12 +455,10 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new ProductsTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new ProductsTableDataSet())
+            )
         );
     }
 
@@ -534,10 +495,8 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(new TableHash(new OrderItemsTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new OrderItemsTable()))
         );
     }
 
@@ -546,12 +505,10 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new OrderItemsTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new OrderItemsTableDataSet())
+            )
         );
     }
 
@@ -588,10 +545,8 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(new TableHash(new EmployeesTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new EmployeesTable()))
         );
     }
 
@@ -600,12 +555,10 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new EmployeesTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new EmployeesTableDataSet())
+            )
         );
     }
 
@@ -642,9 +595,8 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table => new TableHash(table).SequenceEqual(new TableHash(new LoginsTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new LoginsTable()))
         );
     }
 
@@ -653,12 +605,10 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new LoginsTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new LoginsTableDataSet())
+            )
         );
     }
 
@@ -695,10 +645,8 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(new TableHash(new StatusesTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new StatusesTable()))
         );
     }
 
@@ -707,12 +655,10 @@ public sealed record FullSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new FullSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new StatusesTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new StatusesTableDataSet())
+            )
         );
     }
 

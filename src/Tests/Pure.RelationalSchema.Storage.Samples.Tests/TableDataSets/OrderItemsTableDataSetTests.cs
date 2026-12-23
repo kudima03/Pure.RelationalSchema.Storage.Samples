@@ -35,9 +35,8 @@ public sealed record OrderItemsTableDataSetTests
     {
         IStoredTableDataSet dataSet = new OrderItemsTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new OrderItemRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new OrderItemRow()))
         );
     }
 
@@ -46,9 +45,8 @@ public sealed record OrderItemsTableDataSetTests
     {
         IStoredTableDataSet dataSet = new OrderItemsTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new SecondOrderItemRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new SecondOrderItemRow()))
         );
     }
 
@@ -57,9 +55,8 @@ public sealed record OrderItemsTableDataSetTests
     {
         IStoredTableDataSet dataSet = new OrderItemsTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new ThirdOrderItemRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new ThirdOrderItemRow()))
         );
     }
 
@@ -68,9 +65,8 @@ public sealed record OrderItemsTableDataSetTests
     {
         IStoredTableDataSet dataSet = new OrderItemsTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new FourthOrderItemRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new FourthOrderItemRow()))
         );
     }
 

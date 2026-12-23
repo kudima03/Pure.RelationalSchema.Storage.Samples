@@ -35,9 +35,8 @@ public sealed record StatusesTableDataSetTests
     {
         IStoredTableDataSet dataSet = new StatusesTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new StatusRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new StatusRow()))
         );
     }
 
@@ -46,9 +45,8 @@ public sealed record StatusesTableDataSetTests
     {
         IStoredTableDataSet dataSet = new StatusesTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new SecondStatusRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new SecondStatusRow()))
         );
     }
 
@@ -57,9 +55,8 @@ public sealed record StatusesTableDataSetTests
     {
         IStoredTableDataSet dataSet = new StatusesTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new ThirdStatusRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new ThirdStatusRow()))
         );
     }
 
@@ -68,9 +65,8 @@ public sealed record StatusesTableDataSetTests
     {
         IStoredTableDataSet dataSet = new StatusesTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new FourthStatusRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new FourthStatusRow()))
         );
     }
 

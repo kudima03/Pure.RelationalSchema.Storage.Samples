@@ -35,9 +35,8 @@ public sealed record ProductsTableDataSetTests
     {
         IStoredTableDataSet dataSet = new ProductsTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new ProductRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new ProductRow()))
         );
     }
 
@@ -46,9 +45,8 @@ public sealed record ProductsTableDataSetTests
     {
         IStoredTableDataSet dataSet = new ProductsTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new SecondProductRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new SecondProductRow()))
         );
     }
 
@@ -57,9 +55,8 @@ public sealed record ProductsTableDataSetTests
     {
         IStoredTableDataSet dataSet = new ProductsTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new ThirdProductRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new ThirdProductRow()))
         );
     }
 
@@ -68,9 +65,8 @@ public sealed record ProductsTableDataSetTests
     {
         IStoredTableDataSet dataSet = new ProductsTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new FourthProductRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new FourthProductRow()))
         );
     }
 

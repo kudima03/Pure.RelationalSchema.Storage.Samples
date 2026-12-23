@@ -35,9 +35,8 @@ public sealed record UuidCasingTableDataSetTests
     {
         IStoredTableDataSet dataSet = new UuidCasingTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new LowercaseUuidRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new LowercaseUuidRow()))
         );
     }
 
@@ -46,9 +45,8 @@ public sealed record UuidCasingTableDataSetTests
     {
         IStoredTableDataSet dataSet = new UuidCasingTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new UppercaseUuidRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new UppercaseUuidRow()))
         );
     }
 

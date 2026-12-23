@@ -48,10 +48,8 @@ public sealed record SchemaDataSetWithSelfReferencingTableTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithSelfReferencingTable();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(new TableHash(new EmployeesTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new EmployeesTable()))
         );
     }
 
@@ -60,12 +58,10 @@ public sealed record SchemaDataSetWithSelfReferencingTableTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithSelfReferencingTable();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new EmployeesTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new EmployeesTableDataSet())
+            )
         );
     }
 

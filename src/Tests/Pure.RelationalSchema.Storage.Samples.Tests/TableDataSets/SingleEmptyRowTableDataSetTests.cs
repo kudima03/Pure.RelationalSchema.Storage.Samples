@@ -35,9 +35,8 @@ public sealed record SingleEmptyRowTableDataSetTests
     {
         IStoredTableDataSet dataSet = new SingleEmptyRowTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new EmptyRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new EmptyRow()))
         );
     }
 

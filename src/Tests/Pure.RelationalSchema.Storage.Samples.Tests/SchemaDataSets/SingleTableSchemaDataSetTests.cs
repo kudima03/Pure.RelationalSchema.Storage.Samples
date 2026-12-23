@@ -48,10 +48,8 @@ public sealed record SingleTableSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new SingleTableSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(new TableHash(new SingleColumnTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new SingleColumnTable()))
         );
     }
 
@@ -60,12 +58,10 @@ public sealed record SingleTableSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new SingleTableSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new SingleRowTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new SingleRowTableDataSet())
+            )
         );
     }
 

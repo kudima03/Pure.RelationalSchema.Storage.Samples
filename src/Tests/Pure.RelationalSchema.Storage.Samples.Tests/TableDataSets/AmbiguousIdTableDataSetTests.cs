@@ -35,9 +35,8 @@ public sealed record AmbiguousIdTableDataSetTests
     {
         IStoredTableDataSet dataSet = new AmbiguousIdTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new FirstAmbiguousIdRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new FirstAmbiguousIdRow()))
         );
     }
 
@@ -46,9 +45,8 @@ public sealed record AmbiguousIdTableDataSetTests
     {
         IStoredTableDataSet dataSet = new AmbiguousIdTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new SecondAmbiguousIdRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new SecondAmbiguousIdRow()))
         );
     }
 
@@ -57,9 +55,8 @@ public sealed record AmbiguousIdTableDataSetTests
     {
         IStoredTableDataSet dataSet = new AmbiguousIdTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new ThirdAmbiguousIdRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new ThirdAmbiguousIdRow()))
         );
     }
 
@@ -68,9 +65,8 @@ public sealed record AmbiguousIdTableDataSetTests
     {
         IStoredTableDataSet dataSet = new AmbiguousIdTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new FourthAmbiguousIdRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new FourthAmbiguousIdRow()))
         );
     }
 
@@ -79,9 +75,8 @@ public sealed record AmbiguousIdTableDataSetTests
     {
         IStoredTableDataSet dataSet = new AmbiguousIdTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new FifthAmbiguousIdRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new FifthAmbiguousIdRow()))
         );
     }
 
@@ -90,9 +85,8 @@ public sealed record AmbiguousIdTableDataSetTests
     {
         IStoredTableDataSet dataSet = new AmbiguousIdTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new SixthAmbiguousIdRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new SixthAmbiguousIdRow()))
         );
     }
 

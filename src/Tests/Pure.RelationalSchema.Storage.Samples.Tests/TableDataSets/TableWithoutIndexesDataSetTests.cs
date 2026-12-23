@@ -35,9 +35,8 @@ public sealed record TableWithoutIndexesDataSetTests
     {
         IStoredTableDataSet dataSet = new TableWithoutIndexesDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new UnicodeTextRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new UnicodeTextRow()))
         );
     }
 

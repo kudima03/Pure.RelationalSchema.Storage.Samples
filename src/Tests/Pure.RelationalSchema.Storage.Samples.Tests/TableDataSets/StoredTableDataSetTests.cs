@@ -44,9 +44,8 @@ public sealed record StoredTableDataSetTests
             [new SecondUserRow()]
         );
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new SecondUserRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new SecondUserRow()))
         );
     }
 

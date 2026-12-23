@@ -52,12 +52,8 @@ public sealed record SchemaDataSetWithIndexesTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithIndexes();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(
-                    new TableHash(new TableWithSingleIndex())
-                )
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new TableWithSingleIndex()))
         );
     }
 
@@ -66,12 +62,10 @@ public sealed record SchemaDataSetWithIndexesTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithIndexes();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new TableWithSingleIndexDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new TableWithSingleIndexDataSet())
+            )
         );
     }
 

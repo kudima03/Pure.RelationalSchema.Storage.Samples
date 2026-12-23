@@ -35,9 +35,8 @@ public sealed record UsersTableDataSetTests
     {
         IStoredTableDataSet dataSet = new UsersTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new UserRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new UserRow()))
         );
     }
 
@@ -46,9 +45,8 @@ public sealed record UsersTableDataSetTests
     {
         IStoredTableDataSet dataSet = new UsersTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new SecondUserRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new SecondUserRow()))
         );
     }
 
@@ -57,9 +55,8 @@ public sealed record UsersTableDataSetTests
     {
         IStoredTableDataSet dataSet = new UsersTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new ThirdUserRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new ThirdUserRow()))
         );
     }
 
@@ -68,9 +65,8 @@ public sealed record UsersTableDataSetTests
     {
         IStoredTableDataSet dataSet = new UsersTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new FourthUserRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new FourthUserRow()))
         );
     }
 
@@ -79,9 +75,8 @@ public sealed record UsersTableDataSetTests
     {
         IStoredTableDataSet dataSet = new UsersTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new FifthUserRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new FifthUserRow()))
         );
     }
 
@@ -90,9 +85,8 @@ public sealed record UsersTableDataSetTests
     {
         IStoredTableDataSet dataSet = new UsersTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new SixthUserRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new SixthUserRow()))
         );
     }
 

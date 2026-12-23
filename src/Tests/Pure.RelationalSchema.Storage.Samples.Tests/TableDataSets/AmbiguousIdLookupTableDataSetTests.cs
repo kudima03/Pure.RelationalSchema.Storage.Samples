@@ -35,12 +35,8 @@ public sealed record AmbiguousIdLookupTableDataSetTests
     {
         IStoredTableDataSet dataSet = new AmbiguousIdLookupTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row =>
-                new RowHash(row).SequenceEqual(
-                    new RowHash(new FirstAmbiguousIdLookupRow())
-                )
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new FirstAmbiguousIdLookupRow()))
         );
     }
 
@@ -49,12 +45,8 @@ public sealed record AmbiguousIdLookupTableDataSetTests
     {
         IStoredTableDataSet dataSet = new AmbiguousIdLookupTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row =>
-                new RowHash(row).SequenceEqual(
-                    new RowHash(new SecondAmbiguousIdLookupRow())
-                )
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new SecondAmbiguousIdLookupRow()))
         );
     }
 
@@ -63,12 +55,8 @@ public sealed record AmbiguousIdLookupTableDataSetTests
     {
         IStoredTableDataSet dataSet = new AmbiguousIdLookupTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row =>
-                new RowHash(row).SequenceEqual(
-                    new RowHash(new ThirdAmbiguousIdLookupRow())
-                )
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new ThirdAmbiguousIdLookupRow()))
         );
     }
 
@@ -77,12 +65,8 @@ public sealed record AmbiguousIdLookupTableDataSetTests
     {
         IStoredTableDataSet dataSet = new AmbiguousIdLookupTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row =>
-                new RowHash(row).SequenceEqual(
-                    new RowHash(new FourthAmbiguousIdLookupRow())
-                )
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new FourthAmbiguousIdLookupRow()))
         );
     }
 

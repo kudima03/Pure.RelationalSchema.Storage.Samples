@@ -35,9 +35,8 @@ public sealed record EmptyCellsUsersTableDataSetTests
     {
         IStoredTableDataSet dataSet = new EmptyCellsUsersTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new EmptyCellsUserRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new EmptyCellsUserRow()))
         );
     }
 
