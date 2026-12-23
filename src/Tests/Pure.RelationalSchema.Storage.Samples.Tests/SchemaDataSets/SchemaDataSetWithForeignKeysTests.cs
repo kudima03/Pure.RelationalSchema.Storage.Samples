@@ -45,9 +45,8 @@ public sealed record SchemaDataSetWithForeignKeysTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithForeignKeys();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table => new TableHash(table).SequenceEqual(new TableHash(new UsersTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new UsersTable()))
         );
     }
 
@@ -56,12 +55,10 @@ public sealed record SchemaDataSetWithForeignKeysTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithForeignKeys();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new UsersTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new UsersTableDataSet())
+            )
         );
     }
 
@@ -98,9 +95,8 @@ public sealed record SchemaDataSetWithForeignKeysTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithForeignKeys();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table => new TableHash(table).SequenceEqual(new TableHash(new OrdersTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new OrdersTable()))
         );
     }
 
@@ -109,12 +105,10 @@ public sealed record SchemaDataSetWithForeignKeysTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithForeignKeys();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new OrdersTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new OrdersTableDataSet())
+            )
         );
     }
 
@@ -151,10 +145,8 @@ public sealed record SchemaDataSetWithForeignKeysTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithForeignKeys();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(new TableHash(new ProductsTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new ProductsTable()))
         );
     }
 
@@ -163,12 +155,10 @@ public sealed record SchemaDataSetWithForeignKeysTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithForeignKeys();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new ProductsTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new ProductsTableDataSet())
+            )
         );
     }
 
@@ -205,10 +195,8 @@ public sealed record SchemaDataSetWithForeignKeysTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithForeignKeys();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(new TableHash(new OrderItemsTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new OrderItemsTable()))
         );
     }
 
@@ -217,12 +205,10 @@ public sealed record SchemaDataSetWithForeignKeysTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithForeignKeys();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new OrderItemsTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new OrderItemsTableDataSet())
+            )
         );
     }
 
@@ -259,10 +245,8 @@ public sealed record SchemaDataSetWithForeignKeysTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithForeignKeys();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(new TableHash(new EmployeesTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new EmployeesTable()))
         );
     }
 
@@ -271,12 +255,10 @@ public sealed record SchemaDataSetWithForeignKeysTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithForeignKeys();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new EmployeesTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new EmployeesTableDataSet())
+            )
         );
     }
 

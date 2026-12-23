@@ -60,9 +60,8 @@ public sealed record SchemaDataSetWithoutRowsTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithoutRows();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table => new TableHash(table).SequenceEqual(new TableHash(new EmptyTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new EmptyTable()))
         );
     }
 
@@ -71,12 +70,10 @@ public sealed record SchemaDataSetWithoutRowsTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithoutRows();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new EmptyTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new EmptyTableDataSet())
+            )
         );
     }
 

@@ -35,9 +35,8 @@ public sealed record SingleRowTableDataSetTests
     {
         IStoredTableDataSet dataSet = new SingleRowTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new SingleCellRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new SingleCellRow()))
         );
     }
 

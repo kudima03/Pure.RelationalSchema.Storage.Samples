@@ -45,12 +45,8 @@ public sealed record SchemaDataSetWithAmbiguousIdsTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithAmbiguousIds();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(
-                    new TableHash(new TableWithSingleIndex())
-                )
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new TableWithSingleIndex()))
         );
     }
 
@@ -59,12 +55,10 @@ public sealed record SchemaDataSetWithAmbiguousIdsTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithAmbiguousIds();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new AmbiguousIdLookupTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new AmbiguousIdLookupTableDataSet())
+            )
         );
     }
 
@@ -101,10 +95,8 @@ public sealed record SchemaDataSetWithAmbiguousIdsTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithAmbiguousIds();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(new TableHash(new TableWithIndexes()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new TableWithIndexes()))
         );
     }
 
@@ -113,12 +105,10 @@ public sealed record SchemaDataSetWithAmbiguousIdsTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithAmbiguousIds();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new AmbiguousIdTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new AmbiguousIdTableDataSet())
+            )
         );
     }
 

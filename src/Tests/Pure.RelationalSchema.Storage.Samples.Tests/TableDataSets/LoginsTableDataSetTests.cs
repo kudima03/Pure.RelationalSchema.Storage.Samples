@@ -35,9 +35,8 @@ public sealed record LoginsTableDataSetTests
     {
         IStoredTableDataSet dataSet = new LoginsTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new LoginRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new LoginRow()))
         );
     }
 
@@ -46,9 +45,8 @@ public sealed record LoginsTableDataSetTests
     {
         IStoredTableDataSet dataSet = new LoginsTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new SecondLoginRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new SecondLoginRow()))
         );
     }
 
@@ -57,9 +55,8 @@ public sealed record LoginsTableDataSetTests
     {
         IStoredTableDataSet dataSet = new LoginsTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new ThirdLoginRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new ThirdLoginRow()))
         );
     }
 
@@ -68,9 +65,8 @@ public sealed record LoginsTableDataSetTests
     {
         IStoredTableDataSet dataSet = new LoginsTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new FourthLoginRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new FourthLoginRow()))
         );
     }
 

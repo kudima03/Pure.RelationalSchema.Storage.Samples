@@ -52,9 +52,8 @@ public sealed record SchemaDataSetWithCompositeForeignKeyTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithCompositeForeignKey();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table => new TableHash(table).SequenceEqual(new TableHash(new OrdersTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new OrdersTable()))
         );
     }
 
@@ -63,12 +62,10 @@ public sealed record SchemaDataSetWithCompositeForeignKeyTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithCompositeForeignKey();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new OrdersTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new OrdersTableDataSet())
+            )
         );
     }
 

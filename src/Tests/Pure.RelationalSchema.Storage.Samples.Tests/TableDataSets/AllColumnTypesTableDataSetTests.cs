@@ -35,9 +35,8 @@ public sealed record AllColumnTypesTableDataSetTests
     {
         IStoredTableDataSet dataSet = new AllColumnTypesTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new AllColumnTypesRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new AllColumnTypesRow()))
         );
     }
 

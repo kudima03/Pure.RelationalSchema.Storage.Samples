@@ -48,12 +48,8 @@ public sealed record SchemaDataSetWithAllColumnTypesTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithAllColumnTypes();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(
-                    new TableHash(new AllColumnTypesTable())
-                )
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new AllColumnTypesTable()))
         );
     }
 
@@ -62,12 +58,10 @@ public sealed record SchemaDataSetWithAllColumnTypesTests
     {
         IStoredSchemaDataSet dataSet = new SchemaDataSetWithAllColumnTypes();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new AllColumnTypesTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new AllColumnTypesTableDataSet())
+            )
         );
     }
 

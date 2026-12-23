@@ -35,9 +35,8 @@ public sealed record EmployeesTableDataSetTests
     {
         IStoredTableDataSet dataSet = new EmployeesTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new EmployeeRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new EmployeeRow()))
         );
     }
 
@@ -46,9 +45,8 @@ public sealed record EmployeesTableDataSetTests
     {
         IStoredTableDataSet dataSet = new EmployeesTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new SecondEmployeeRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new SecondEmployeeRow()))
         );
     }
 
@@ -57,9 +55,8 @@ public sealed record EmployeesTableDataSetTests
     {
         IStoredTableDataSet dataSet = new EmployeesTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new ThirdEmployeeRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new ThirdEmployeeRow()))
         );
     }
 
@@ -68,9 +65,8 @@ public sealed record EmployeesTableDataSetTests
     {
         IStoredTableDataSet dataSet = new EmployeesTableDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row => new RowHash(row).SequenceEqual(new RowHash(new FourthEmployeeRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new FourthEmployeeRow()))
         );
     }
 

@@ -48,10 +48,8 @@ public sealed record RefsSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new RefsSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(new TableHash(new StatusesTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new StatusesTable()))
         );
     }
 
@@ -60,12 +58,10 @@ public sealed record RefsSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new RefsSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new StatusesTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new StatusesTableDataSet())
+            )
         );
     }
 

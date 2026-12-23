@@ -48,9 +48,8 @@ public sealed record AuditSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new AuditSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table => new TableHash(table).SequenceEqual(new TableHash(new LoginsTable()))
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new LoginsTable()))
         );
     }
 
@@ -59,12 +58,10 @@ public sealed record AuditSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new AuditSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new LoginsTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new LoginsTableDataSet())
+            )
         );
     }
 

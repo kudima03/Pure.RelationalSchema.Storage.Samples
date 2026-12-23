@@ -48,12 +48,8 @@ public sealed record UuidCasingSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new UuidCasingSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Keys,
-            table =>
-                new TableHash(table).SequenceEqual(
-                    new TableHash(new TableWithoutIndexes())
-                )
+        Assert.Contains(dataSet.Keys, table =>
+            new TableHash(table).SequenceEqual(new TableHash(new TableWithoutIndexes()))
         );
     }
 
@@ -62,12 +58,10 @@ public sealed record UuidCasingSchemaDataSetTests
     {
         IStoredSchemaDataSet dataSet = new UuidCasingSchemaDataSet();
 
-        Assert.Contains(
-            dataSet.Values,
-            value =>
-                new StoredTableDataSetHash(value).SequenceEqual(
-                    new StoredTableDataSetHash(new UuidCasingTableDataSet())
-                )
+        Assert.Contains(dataSet.Values, value =>
+            new StoredTableDataSetHash(value).SequenceEqual(
+                new StoredTableDataSetHash(new UuidCasingTableDataSet())
+            )
         );
     }
 

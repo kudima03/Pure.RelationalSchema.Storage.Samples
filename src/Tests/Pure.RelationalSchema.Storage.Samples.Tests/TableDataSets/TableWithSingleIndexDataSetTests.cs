@@ -35,10 +35,8 @@ public sealed record TableWithSingleIndexDataSetTests
     {
         IStoredTableDataSet dataSet = new TableWithSingleIndexDataSet();
 
-        Assert.Contains(
-            (IEnumerable<IRow>)dataSet,
-            row =>
-                new RowHash(row).SequenceEqual(new RowHash(new TableWithSingleIndexRow()))
+        Assert.Contains((IEnumerable<IRow>)dataSet, row =>
+            new RowHash(row).SequenceEqual(new RowHash(new TableWithSingleIndexRow()))
         );
     }
 
